@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Cost and Bonus Calculator</title>
+    <script>
+        function calculateCostsAndBonuses() {
+            var range = document.getElementById("flightRange").value;
+            var bonuses = 0;
+            var fuelTax = 0;
+
+            if (range >= 0 && range <= 499) {
+                bonuses = 100;
+                fuelTax = 20;
+            } else if (range >= 500 && range <= 999) {
+                bonuses = 150;
+                fuelTax = 50;
+            } else if (range >= 1000 && range <= 1699) {
+                bonuses = 300;
+                fuelTax = 80;
+            } else if (range >= 1700 && range <= 3499) {
+                bonuses = 500;
+                fuelTax = 120;
+            } else if (range >= 3500) {
+                bonuses = 800;
+                fuelTax = 110;
+            }
+
+            document.getElementById("totalCost").innerText = "Total Cost: $" + fuelTax.toFixed(2);
+            document.getElementById("totalBonuses").innerText = "Total Bonuses: " + bonuses + " points";
+        }
+    </script>
+</head>
+<body>
+    <h1>Flight Cost and Bonus Calculator</h1>
+    <label for="flightRange">Enter Flight Range (in kilometers):</label>
+    <input type="number" id="flightRange" name="flightRange" min="0" oninput="calculateCostsAndBonuses()">
+    <button onclick="calculateCostsAndBonuses()">Calculate</button>
+
+    <div id="output">
+        <p id="totalCost">Total Cost:</p>
+        <p id="totalBonuses">Total Bonuses:</p>
+    </div>
+</body>
+</html>
